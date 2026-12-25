@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+runs/
+datasets/
+weights/*.pt
+weights/*.onnx
+*.tar
+*.zip
+.DS_Store
+Thumbs.db

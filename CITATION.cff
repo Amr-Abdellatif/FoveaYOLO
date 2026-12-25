@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use FoveaYOLO code, checkpoints, or benchmark data in your research, please cite this work."
+title: "FoveaYOLO: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training, Sub-Stride DFL, and Fixed-Budget Foveated Zoom"
+version: 1.0.0
+date-released: 2026-12-25
+license: MIT
+authors:
+  - family-names: Abdellatif
+    given-names: Amr O.
+    affiliation: "Oracle, Egypt"
+    email: amr.osama@oracle.com
+  - family-names: Sakr
+    given-names: Noha
+    affiliation: "Computers and Control Systems Engineering Dept., Faculty of Engineering, Mansoura University, Egypt"
+    email: noha_sakr@mans.edu.eg
+  - family-names: Haikal
+    given-names: Amira Y.
+    affiliation: "Computers and Control Systems Engineering Dept., Faculty of Engineering, Mansoura University, Egypt"
+    email: amirayh@mans.edu.eg
+keywords:
+  - small object detection
+  - UAV aerial imagery
+  - foveated inference
+  - dual-view training
+  - non-uniform DFL
+  - edge CPU deployment
+  - VisDrone
+  - UAVDT
+repository-code: "https://github.com/Amr-Abdellatif/FoveaYOLO"
+doi: "10.5281/zenodo.RESERVED_DOI"
