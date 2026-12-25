@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Ultralytics YOLO](https://img.shields.io/badge/Backbone-YOLOv8%20%7C%20YOLO11-007A7A.svg)](https://github.com/ultralytics/ultralytics)
-[![DOI](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.RESERVED__DOI-1B365D.svg)](https://doi.org/10.5281/zenodo.RESERVED_DOI)
+[![DOI](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.25631210-1B365D.svg)](https://doi.org/10.5281/zenodo.25631210)
 
 Official code, configuration files, and verified benchmark logs for:
 
@@ -107,7 +107,7 @@ pip install -r requirements.txt
 
 ## Quickstart: Run FoveaYOLO Inference on Any HD Drone Frame
 
-Download a pretrained checkpoint (e.g., `y11s_fovea_p2_dv_coco_s0_best.pt` or `s_fovea_p2_dualview_s0_best.pt`) from our [Zenodo DOI Archive](https://doi.org/10.5281/zenodo.RESERVED_DOI) and run:
+Download a pretrained checkpoint (e.g., `y11s_fovea_p2_dv_coco_s0_best.pt` or `s_fovea_p2_dualview_s0_best.pt`) from our [Zenodo DOI Archive](https://doi.org/10.5281/zenodo.25631210) and run:
 
 ```bash
 python scripts/demo_infer.py \
@@ -167,7 +167,7 @@ python scripts/run_uavdt_c3.py \
 
 All **31 paper-reported trained checkpoints (`best.pt`)**, per-run training logs (`results.csv`, `args.yaml`, `pareto_eval.json`), 4-thread ONNX edge-CPU latency logs, and SHA-256 checksums are permanently archived on Zenodo:
 
-- **Zenodo DOI:** `10.5281/zenodo.RESERVED_DOI` (update link once published)
+- **Zenodo DOI:** [10.5281/zenodo.25631210](https://doi.org/10.5281/zenodo.25631210)
 - Includes:
   - `5` VisDrone Small (`YOLOv8s-P2/P3`, 100 eq. epochs)
   - `12` VisDrone Nano 3-seed (`YOLOv8n-P2/P3`, seeds 0/1/2, 100 eq. epochs)
@@ -187,7 +187,7 @@ If you find FoveaYOLO useful in your research, please cite:
   title   = {{FoveaYOLO}: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training, Sub-Stride DFL, and Fixed-Budget Foveated Zoom},
   author  = {Abdellatif, Amr O. and Sakr, Noha and Haikal, Amira Y.},
   year    = {2026},
-  doi     = {10.5281/zenodo.RESERVED_DOI},
+  doi     = {10.5281/zenodo.25631210},
   url     = {https://github.com/Amr-Abdellatif/FoveaYOLO}
 }
 ```
