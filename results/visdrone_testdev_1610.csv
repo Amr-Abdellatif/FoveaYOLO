@@ -1,0 +1,22 @@
+model,policy,mAP50,mAP75,mAP50_95,r50_lt10,r75_lt10,r50_10_20,eval_sec
+YOLOv8s-P3 Baseline (Scratch),global_640,27.57,16.45,15.99,5.05,0.36,38.22,45.6
+YOLOv8s-P3 Baseline (Scratch),dense_1280,34.52,20.23,19.93,28.15,3.98,61.36,51.8
+"FoveaYOLO-P3 (Scratch, no P2)",global_640,28.59,16.95,16.5,5.83,0.43,40.6,45.5
+"FoveaYOLO-P3 (Scratch, no P2)",fovea_self_k2_480,35.83,20.93,20.63,19.7,2.49,58.13,75.9
+"FoveaYOLO-P3 (Scratch, no P2)",fovea_self_k2_640,37.81,21.85,21.68,25.62,3.88,62.23,76.7
+"FoveaYOLO-P3 (Scratch, no P2)",dense_1280,38.97,23.27,22.82,29.38,4.37,65.87,51.6
+YOLOv8s-P2 Baseline (Scratch),global_640,31.45,18.42,18.15,18.21,2.21,56.61,49.0
+YOLOv8s-P2 Baseline (Scratch),fovea_self_k2_640,36.79,20.71,20.88,35.55,6.53,68.16,82.8
+YOLOv8s-P2 Baseline (Scratch),dense_1280,35.31,20.19,20.16,39.79,7.5,69.49,65.5
+FoveaYOLO-P2 (Scratch),global_640,32.34,19.37,18.9,16.63,2.19,56.14,48.9
+FoveaYOLO-P2 (Scratch),fovea_self_k2_480,38.52,22.27,22.17,31.06,5.08,66.77,92.8
+FoveaYOLO-P2 (Scratch),fovea_self_k2_640,39.55,22.95,22.82,34.61,6.21,69.67,87.4
+FoveaYOLO-P2 (Scratch),sahi_2x2_640,40.98,24.25,23.82,36.12,6.02,70.98,106.9
+FoveaYOLO-P2 (Scratch),dense_1280,40.33,24.15,23.66,39.23,7.18,72.71,65.1
+YOLO11s-P2 Baseline (COCO),global_640,32.88,19.46,19.07,18.14,2.02,56.69,55.1
+YOLO11s-P2 Baseline (COCO),dense_1280,38.63,22.13,22.11,38.39,6.4,70.41,65.5
+FoveaYOLO-YOLO11s-P2 (COCO),global_640,34.22,20.37,19.82,18.56,2.08,56.82,56.5
+FoveaYOLO-YOLO11s-P2 (COCO),fovea_self_k2_480,40.41,23.33,23.15,30.69,4.23,67.74,101.2
+FoveaYOLO-YOLO11s-P2 (COCO),fovea_self_k2_640,41.91,24.26,24.0,33.98,5.05,70.26,103.8
+FoveaYOLO-YOLO11s-P2 (COCO),sahi_2x2_640,42.98,25.25,24.89,35.84,5.12,71.72,118.7
+FoveaYOLO-YOLO11s-P2 (COCO),dense_1280,42.24,25.01,24.61,38.3,6.15,73.13,64.6

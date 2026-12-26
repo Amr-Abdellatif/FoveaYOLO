@@ -22,7 +22,10 @@ import torch
 import torch.nn.functional as F
 from ultralytics import YOLO
 from ultralytics.utils.metrics import DetMetrics, box_iou
-from ultralytics.utils.ops import non_max_suppression
+try:
+    from ultralytics.utils.ops import non_max_suppression
+except ImportError:
+    from ultralytics.utils.nms import non_max_suppression
 
 from foveayolo.core import (
     FoveaPolicy,

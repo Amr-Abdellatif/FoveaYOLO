@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use FoveaYOLO code, checkpoints, or benchmark data in your research, please cite this work."
-title: "FoveaYOLO: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training, Sub-Stride DFL, and Fixed-Budget Foveated Zoom"
+title: "FoveaYOLO: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training and Fixed-Budget Foveated Zoom"
 version: 1.0.0
 date-released: 2026-12-25
 license: MIT
@@ -8,7 +8,7 @@ authors:
   - family-names: Abdellatif
     given-names: Amr O.
     affiliation: "Oracle, Egypt"
-    email: amr.osama@oracle.com
+    email: amrosama42@gmail.com
   - family-names: Sakr
     given-names: Noha
     affiliation: "Computers and Control Systems Engineering Dept., Faculty of Engineering, Mansoura University, Egypt"

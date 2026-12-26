@@ -1,0 +1,58 @@
+[
+  {
+    "row": "Row 1\nLow-Light /\nNight Traffic",
+    "image": "0000117_00112_d_0000087.jpg",
+    "w": 1360,
+    "h": 765,
+    "luma": 50.5,
+    "n_gt": 129,
+    "n_lt10": 18,
+    "tp_baseline": 64,
+    "tp_fovea": 102,
+    "delta_tp": 38,
+    "cov_frac": 0.922,
+    "missed_outside": 1
+  },
+  {
+    "row": "Row 2\nHigh-Altitude\nDense Crowd",
+    "image": "0000280_01201_d_0000618.jpg",
+    "w": 1360,
+    "h": 765,
+    "luma": 119.4,
+    "n_gt": 134,
+    "n_lt10": 41,
+    "tp_baseline": 51,
+    "tp_fovea": 83,
+    "delta_tp": 32,
+    "cov_frac": 0.799,
+    "missed_outside": 2
+  },
+  {
+    "row": "Row 3\nMixed-Scale\nMulti-Class",
+    "image": "0000291_00201_d_0000869.jpg",
+    "w": 1360,
+    "h": 765,
+    "luma": 131.8,
+    "n_gt": 113,
+    "n_lt10": 25,
+    "tp_baseline": 39,
+    "tp_fovea": 81,
+    "delta_tp": 42,
+    "cov_frac": 0.876,
+    "missed_outside": 0
+  },
+  {
+    "row": "Row 4 (Failure)\nPass-1 Miss /\nScattered",
+    "image": "0000271_07001_d_0000407.jpg",
+    "w": 1360,
+    "h": 765,
+    "luma": 103.7,
+    "n_gt": 58,
+    "n_lt10": 23,
+    "tp_baseline": 28,
+    "tp_fovea": 31,
+    "delta_tp": 3,
+    "cov_frac": 0.31,
+    "missed_outside": 23
+  }
+]

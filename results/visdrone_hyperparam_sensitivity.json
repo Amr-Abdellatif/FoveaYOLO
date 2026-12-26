@@ -1,0 +1,93 @@
+[
+  {
+    "setting": "Default (baseline)",
+    "mAP50": 51.0,
+    "mAP75": 32.18,
+    "mAP50_95": 31.4,
+    "r50_lt10": 69.6
+  },
+  {
+    "setting": "Crop span alpha=0.35",
+    "mAP50": 50.34,
+    "mAP75": 31.33,
+    "mAP50_95": 30.76,
+    "r50_lt10": 69.36
+  },
+  {
+    "setting": "Crop span alpha=0.55",
+    "mAP50": 50.79,
+    "mAP75": 31.82,
+    "mAP50_95": 31.16,
+    "r50_lt10": 66.74
+  },
+  {
+    "setting": "Grid G=16x16",
+    "mAP50": 51.08,
+    "mAP75": 31.95,
+    "mAP50_95": 31.38,
+    "r50_lt10": 68.95
+  },
+  {
+    "setting": "Grid G=64x64",
+    "mAP50": 51.03,
+    "mAP75": 32.24,
+    "mAP50_95": 31.29,
+    "r50_lt10": 69.03
+  },
+  {
+    "setting": "Cross-view NMS=0.45",
+    "mAP50": 51.05,
+    "mAP75": 32.09,
+    "mAP50_95": 31.31,
+    "r50_lt10": 69.33
+  },
+  {
+    "setting": "Cross-view NMS=0.65",
+    "mAP50": 50.42,
+    "mAP75": 32.36,
+    "mAP50_95": 31.35,
+    "r50_lt10": 68.75
+  },
+  {
+    "setting": "Border guard m=0 px (off)",
+    "mAP50": 51.03,
+    "mAP75": 31.77,
+    "mAP50_95": 31.21,
+    "r50_lt10": 69.61
+  },
+  {
+    "setting": "Border guard m=8 px",
+    "mAP50": 50.93,
+    "mAP75": 32.11,
+    "mAP50_95": 31.34,
+    "r50_lt10": 69.28
+  },
+  {
+    "setting": "Eq.4: Uniform (all Pass-1=1)",
+    "mAP50": 50.95,
+    "mAP75": 31.97,
+    "mAP50_95": 31.28,
+    "r50_lt10": 68.72
+  },
+  {
+    "setting": "Eq.4: Size-only (no uncert.)",
+    "mAP50": 50.76,
+    "mAP75": 31.8,
+    "mAP50_95": 31.16,
+    "r50_lt10": 69.45
+  },
+  {
+    "setting": "Eq.4: Conf threshold c>=0.05",
+    "mAP50": 51.01,
+    "mAP75": 32.1,
+    "mAP50_95": 31.37,
+    "r50_lt10": 68.97
+  },
+  {
+    "setting": "Eq.4: Wider scale (16, 64)",
+    "mAP50": 51.06,
+    "mAP75": 32.2,
+    "mAP50_95": 31.38,
+    "r50_lt10": 69.44
+  }
+]

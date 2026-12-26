@@ -1,0 +1,94 @@
+[
+  {
+    "policy": "global_640",
+    "mAP50": 40.71,
+    "mAP75": 25.09,
+    "mAP50_95": 24.72,
+    "r50_lt10": 44.25,
+    "r75_lt10": 10.46,
+    "r50_10_20": 69.6,
+    "eval_sec": 16.6,
+    "per_class_ap50": {
+      "pedestrian": 47.86,
+      "people": 38.95,
+      "bicycle": 13.09,
+      "car": 82.42,
+      "van": 44.31,
+      "truck": 32.74,
+      "tricycle": 27.46,
+      "awning-tricycle": 15.02,
+      "bus": 57.56,
+      "motor": 47.65
+    },
+    "model": "YOLOv8s-P2 Baseline"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 48.97,
+    "mAP75": 30.59,
+    "mAP50_95": 29.95,
+    "r50_lt10": 58.29,
+    "r75_lt10": 16.88,
+    "r50_10_20": 76.54,
+    "eval_sec": 25.4,
+    "per_class_ap50": {
+      "pedestrian": 57.58,
+      "people": 46.34,
+      "bicycle": 19.26,
+      "car": 87.0,
+      "van": 54.45,
+      "truck": 42.84,
+      "tricycle": 35.21,
+      "awning-tricycle": 22.88,
+      "bus": 67.12,
+      "motor": 57.01
+    },
+    "model": "FoveaYOLO-P3 (P2-free)"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 51.0,
+    "mAP75": 32.18,
+    "mAP50_95": 31.4,
+    "r50_lt10": 69.6,
+    "r75_lt10": 23.09,
+    "r50_10_20": 80.99,
+    "eval_sec": 28.1,
+    "per_class_ap50": {
+      "pedestrian": 62.64,
+      "people": 50.64,
+      "bicycle": 23.43,
+      "car": 88.63,
+      "van": 55.86,
+      "truck": 43.29,
+      "tricycle": 35.93,
+      "awning-tricycle": 23.65,
+      "bus": 65.83,
+      "motor": 60.06
+    },
+    "model": "FoveaYOLO-P2 (Scratch)"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 52.76,
+    "mAP75": 33.29,
+    "mAP50_95": 32.31,
+    "r50_lt10": 69.38,
+    "r75_lt10": 22.47,
+    "r50_10_20": 81.34,
+    "eval_sec": 34.2,
+    "per_class_ap50": {
+      "pedestrian": 64.22,
+      "people": 51.5,
+      "bicycle": 27.26,
+      "car": 88.68,
+      "van": 56.44,
+      "truck": 46.43,
+      "tricycle": 38.59,
+      "awning-tricycle": 21.87,
+      "bus": 70.08,
+      "motor": 62.56
+    },
+    "model": "FoveaYOLO-YOLO11s-P2 (COCO)"
+  }
+]

@@ -7,7 +7,7 @@
 
 Official code, configuration files, and verified benchmark logs for:
 
-> **FoveaYOLO: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training, Sub-Stride DFL, and Fixed-Budget Foveated Zoom**
+> **FoveaYOLO: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training and Fixed-Budget Foveated Zoom**
 > Amr O. Abdellatif, Noha Sakr, Amira Y. Haikal
 
 <p align="center">
@@ -29,29 +29,42 @@ In human vision, the ***fovea centralis*** is a tiny pit at the center of the re
 
 ## Headline Verified Results
 
-### 1. VisDrone2019-DET (Validation, Official 10-Class Protocol)
+### 1. VisDrone2019-DET Validation (548 Images, Official 10-Class Protocol)
 
-| Architecture / Setup | Params | Inference Mode | mAP50 (%) | mAP50–95 (%) | `<10px` R50 (%) | 4T ONNX CPU (ms) | Speedup vs. Dense 1280 |
+| Architecture / Setup | Params | Inference Mode | mAP50 (%) | mAP50–95 (%) | `<10px` R50 (%) | 4T x86 CPU Proxy (ms) | Speedup vs. Dense 1280 |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| `YOLOv8n-P2` Baseline (100 ep, 3-seed) | 2.93M | Single-pass 640 | 33.64 ± 0.14 | 19.30 ± 0.12 | 25.00 | 106.75 | 4.55× |
-| `YOLOv8n-P2` Dense 1280 (100 ep) | 2.93M | Single-pass 1280 | 42.33 ± 0.27 | 25.49 ± 0.12 | — | 485.75 | 1.00× |
-| **FoveaYOLO-P3 Nano** (P2-free, 3-seed) | 3.01M | Fovea ($K=1$, 512) | **37.30 ± 0.13** | **21.92 ± 0.11** | — | **113.30** | **4.29×** |
-| **FoveaYOLO-P3 Nano** (P2-free, 3-seed) | 3.01M | Fovea ($K=2$, 640) | **41.79 ± 0.23** | **24.78 ± 0.24** | — | **176.16** | **2.76×** |
-| **FoveaYOLO-P2 Nano** (3-seed) | 2.93M | Fovea ($K=2$, 640) | **43.86 ± 0.09** | **26.24 ± 0.12** | — | **328.42** | **1.48×** |
-| `YOLOv8s-P2` Baseline (100 ep, scratch) | 10.64M | Single-pass 640 | 40.70 | 24.71 | 35.59 | 217.92 | 4.71× |
-| `YOLOv8s-P2` Equal-Time Native-1280 (C1) | 10.64M | Single-pass 1280 | 42.62 | 25.60 | — | 1,026.97 | 1.00× |
-| **FoveaYOLO-P3 Small** (P2-free, scratch) | 11.14M | Fovea ($K=2$, 640) | **48.92** | **29.92** | 59.10 | **453.41** | **2.26×** |
+| `YOLOv8n-P2` Baseline (100 ep, 3-seed) | 2.93M | Single-pass 640 | 33.64 ± 0.21 | 19.87 ± 0.10 | 29.74 | 106.75 | 4.55× |
+| `YOLOv8n-P2` Dense 1280 (100 ep) | 2.93M | Single-pass 1280 | 43.04 ± 0.13 | 26.12 ± 0.20 | 57.26 | 485.75 | 1.00× |
+| **FoveaYOLO-P3 Nano** (P2-free, 3-seed) | 3.01M | Fovea ($K=1$, 512) | **37.30 ± 0.27** | **21.96 ± 0.25** | 29.62 | **113.30** | **4.29×** |
+| **FoveaYOLO-P3 Nano** (P2-free, 3-seed) | 3.01M | Fovea ($K=2$, 640) | **41.79 ± 0.23** | **24.78 ± 0.24** | 44.04 | **176.16** | **2.76×** |
+| **FoveaYOLO-P2 Nano** (3-seed) | 2.93M | Fovea ($K=2$, 640) | **43.86 ± 0.09** | **26.24 ± 0.12** | **58.42** | **328.42** | **1.48×** |
+| `YOLOv8s-P2` Baseline (100 ep, scratch) | 10.64M | Single-pass 640 | 40.70 | 24.71 | 35.59 | 214.31 | 4.79× |
+| `YOLOv8s-P2` Equal-Time Native-1280 (C1) | 10.64M | Single-pass 1280 | 42.62 | 25.60 | 51.68 | 1,026.97 | 1.00× |
+| **FoveaYOLO-P3 Small** (P2-free, scratch) | 11.14M | Fovea ($K=2$, 640) | **48.92** | **29.92** | 49.90 | **453.41** | **2.26×** |
 | **FoveaYOLO-P2 Small** (scratch) | 10.64M | Fovea ($K=2$, 640) | **51.01** | **31.42** | **63.88** | **687.51** | **1.49×** |
-| **FoveaYOLO-P2 Small** (scratch) | 10.64M | Single-pass 1280 | **50.72** | **31.43** | 64.15 | 1,026.97 | 14.4 ms (69.4 FPS GPU) |
-| **FoveaYOLO `YOLO11s-P2`** (scratch, C2) | 9.56M | Fovea ($K=2$, 640) | **50.38** | **30.65** | 62.66 | — | +10.48 pp vs. baseline |
-| **FoveaYOLO `YOLO11s-P2`** (COCO, C2) | **9.56M** | Fovea ($K=2$, 640) | **52.69** | **32.26** | **65.81** | — | Exact 100.0% Oracle parity |
-| **FoveaYOLO `YOLO11s-P2`** (COCO, C2) | **9.56M** | Single-pass 1280 | **52.80** | **32.39** | 66.25 | — | Beats 76.2M Drone-YOLO(l) |
+| **FoveaYOLO-P2 Small** (scratch) | 10.64M | Single-pass 1280 | **50.72** | **31.43** | 61.19 | 1,026.97 | 13.8 ms (72.5 FPS GPU) |
+| **FoveaYOLO `YOLO11s-P2`** (scratch, C2) | 9.56M | Fovea ($K=2$, 640) | **50.38** | **30.90** | 61.60 | — | +10.48 pp vs. baseline |
+| **FoveaYOLO `YOLO11s-P2`** (COCO, C2) | **9.56M** | Fovea ($K=2$, 640) | **52.69** | **32.26** | **62.96** | — | Exact 100.0% Oracle parity |
+| **FoveaYOLO `YOLO11s-P2`** (COCO, C2) | **9.56M** | Single-pass 1280 | **52.80** | **32.39** | 60.92 | — | Surpasses 76.2M Drone-YOLO(l) |
+
+> **Hardware cross-check & stage breakdown:** Across two 4-thread x86 CPU proxies—Intel Xeon E5-2682 v4 (above) and a 35W consumer mobile **Intel Core i7-11370H** (`662.4 ms` for `P2` = **1.42×** faster and `474.5 ms` for `P3` = **1.98×** faster than `P2@1280` `941.7 ms`)—router + crop preparation accounts for only **2.9%–5.5%** of CPU latency (`1.79 ms` / `4.4%` on RTX 3060 GPU) and cross-view NMS takes **0.25–0.30 ms** (`0.04%–0.06%`).
 
 <p align="center">
-  <img src="assets/fig4_pareto_edge_cpu.png" alt="4-Thread ONNX Edge CPU Pareto Frontier (Nano and Small)" width="100%"/>
+  <img src="assets/fig4_pareto_edge_cpu.png" alt="4-Thread x86 CPU Proxy Pareto Frontier (Nano and Small)" width="100%"/>
 </p>
 
-### 2. Official Sequence-Disjoint UAVDT-DET (All 16,580 Test Frames, Zero Hyperparameter Retuning)
+### 2. Held-Out VisDrone2019-DET-test-dev (1,610 Unseen Images, 75,102 GT Boxes, Zero Retuning)
+
+| Model (Init / Params) | Inference Mode | mAP50 (%) | $\Delta$50 | mAP75 (%) | mAP50–95 (%) | `<10px` R50 (%) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `YOLOv8s` Baseline (Scratch, 11.14M, no P2) | Single-pass 640 / 1280 | 27.57 / 34.52 | — / +6.95 | 16.45 / 20.23 | 15.99 / 19.93 | 5.05 / 28.15 |
+| **FoveaYOLO-P3** (Scratch, no P2) | **Fovea ($K=2$, 640) / 1280** | **37.81 / 38.97** | **+10.24 / +11.40** | **21.85 / 23.27** | **21.68 / 22.82** | **25.62 / 29.38** |
+| `YOLOv8s-P2` Baseline (Scratch, 10.64M) | Single-pass 640 / 1280 | 31.45 / 35.31 | — / +3.86 | 18.42 / 20.19 | 18.15 / 20.16 | 18.21 / 39.79 |
+| **FoveaYOLO-P2** (Scratch, 10.64M) | **Fovea ($K=2$, 640) / 1280** | **39.55 / 40.33** | **+8.10 / +8.88** | **22.95 / 24.15** | **22.82 / 23.66** | **34.61 / 39.23** |
+| `YOLO11s-P2` Baseline (COCO, 9.56M) | Single-pass 640 / 1280 | 32.88 / 38.63 | — / +5.75 | 19.46 / 22.13 | 19.07 / 22.11 | 18.14 / 38.39 |
+| **FoveaYOLO-`YOLO11s-P2`** (COCO, 9.56M) | **Fovea ($K=2$, 640) / 1280** | **41.91 / 42.24** | **+9.03 / +9.36** | **24.26 / 25.01** | **24.00 / 24.61** | **33.98 / 38.30** |
+
+### 3. Official Sequence-Disjoint UAVDT-DET (All 16,580 Test Frames, Zero Hyperparameter Retuning)
 
 | Method | Backbone / Init | Extra Ops | AP50 (%) | AP75 (%) | AP (%) |
 | :--- | :--- | :--- | :---: | :---: | :---: |
@@ -61,6 +74,12 @@ In human vision, the ***fovea centralis*** is a tiny pit at the center of the re
 | CEASC (CVPR'23) | ResNet-18 (~19M, ImageNet) | Custom sparse CUDA conv | 30.9 | 17.8 | 17.1 |
 | **FoveaYOLO-P2 (Ours)** | `YOLOv8s-P2` (10.64M, **Scratch 50 ep**) | **0 params, static ONNX** | **30.90** | **17.30** | **16.96** |
 | **FoveaYOLO-P3 (Ours, no P2)** | `YOLOv8s` (11.14M, **Scratch 50 ep**) | **0 params, static ONNX** | **32.65** | **18.71** | **18.20** |
+
+### 4. Multi-Scene Qualitative Comparisons & Explicit Failure Mode
+
+<p align="center">
+  <img src="assets/fig6_qualitative_and_failures.png" alt="Multi-Scene Qualitative Comparison and Row-4 Explicit Failure Analysis" width="100%"/>
+</p>
 
 ---
 
@@ -84,8 +103,8 @@ FoveaYOLO_release/
 │   ├── run_controls_c1_c2.py     # Small ONNX latency + Control C1 (Native-1280) + C2 (YOLO11s-P2)
 │   ├── run_uavdt_c3.py           # Control C3 (Official 30-train / 20-test sequence-disjoint UAVDT)
 │   └── generate_paper_figures.py # Reproduces publication figures
-├── results/                 # Verified CSV & Markdown tables backing every table in the paper
-├── assets/                  # High-res PNG previews of Figures 1 and 4
+├── results/                 # Verified CSV/JSON/MD tables (VisDrone val & test-dev, 10-class, sensitivity, timing, UAVDT)
+├── assets/                  # High-res PNG previews of Figures 1, 4, and 6
 ├── requirements.txt
 ├── CITATION.cff
 └── LICENSE
@@ -184,7 +203,7 @@ If you find FoveaYOLO useful in your research, please cite:
 
 ```bibtex
 @article{abdellatif2026foveayolo,
-  title   = {{FoveaYOLO}: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training, Sub-Stride DFL, and Fixed-Budget Foveated Zoom},
+  title   = {{FoveaYOLO}: Breaking the Resolution Ceiling in Aerial Small-Object Detection via Matched-Compute Dual-View Training and Fixed-Budget Foveated Zoom},
   author  = {Abdellatif, Amr O. and Sakr, Noha and Haikal, Amira Y.},
   year    = {2026},
   doi     = {10.5281/zenodo.25631210},

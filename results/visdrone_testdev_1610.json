@@ -1,0 +1,233 @@
+[
+  {
+    "policy": "global_640",
+    "mAP50": 27.57,
+    "mAP75": 16.45,
+    "mAP50_95": 15.99,
+    "r50_lt10": 5.05,
+    "r75_lt10": 0.36,
+    "r50_10_20": 38.22,
+    "eval_sec": 45.6,
+    "model": "YOLOv8s-P3 Baseline (Scratch)"
+  },
+  {
+    "policy": "dense_1280",
+    "mAP50": 34.52,
+    "mAP75": 20.23,
+    "mAP50_95": 19.93,
+    "r50_lt10": 28.15,
+    "r75_lt10": 3.98,
+    "r50_10_20": 61.36,
+    "eval_sec": 51.8,
+    "model": "YOLOv8s-P3 Baseline (Scratch)"
+  },
+  {
+    "policy": "global_640",
+    "mAP50": 28.59,
+    "mAP75": 16.95,
+    "mAP50_95": 16.5,
+    "r50_lt10": 5.83,
+    "r75_lt10": 0.43,
+    "r50_10_20": 40.6,
+    "eval_sec": 45.5,
+    "model": "FoveaYOLO-P3 (Scratch, no P2)"
+  },
+  {
+    "policy": "fovea_self_k2_480",
+    "mAP50": 35.83,
+    "mAP75": 20.93,
+    "mAP50_95": 20.63,
+    "r50_lt10": 19.7,
+    "r75_lt10": 2.49,
+    "r50_10_20": 58.13,
+    "eval_sec": 75.9,
+    "model": "FoveaYOLO-P3 (Scratch, no P2)"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 37.81,
+    "mAP75": 21.85,
+    "mAP50_95": 21.68,
+    "r50_lt10": 25.62,
+    "r75_lt10": 3.88,
+    "r50_10_20": 62.23,
+    "eval_sec": 76.7,
+    "model": "FoveaYOLO-P3 (Scratch, no P2)"
+  },
+  {
+    "policy": "dense_1280",
+    "mAP50": 38.97,
+    "mAP75": 23.27,
+    "mAP50_95": 22.82,
+    "r50_lt10": 29.38,
+    "r75_lt10": 4.37,
+    "r50_10_20": 65.87,
+    "eval_sec": 51.6,
+    "model": "FoveaYOLO-P3 (Scratch, no P2)"
+  },
+  {
+    "policy": "global_640",
+    "mAP50": 31.45,
+    "mAP75": 18.42,
+    "mAP50_95": 18.15,
+    "r50_lt10": 18.21,
+    "r75_lt10": 2.21,
+    "r50_10_20": 56.61,
+    "eval_sec": 49.0,
+    "model": "YOLOv8s-P2 Baseline (Scratch)"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 36.79,
+    "mAP75": 20.71,
+    "mAP50_95": 20.88,
+    "r50_lt10": 35.55,
+    "r75_lt10": 6.53,
+    "r50_10_20": 68.16,
+    "eval_sec": 82.8,
+    "model": "YOLOv8s-P2 Baseline (Scratch)"
+  },
+  {
+    "policy": "dense_1280",
+    "mAP50": 35.31,
+    "mAP75": 20.19,
+    "mAP50_95": 20.16,
+    "r50_lt10": 39.79,
+    "r75_lt10": 7.5,
+    "r50_10_20": 69.49,
+    "eval_sec": 65.5,
+    "model": "YOLOv8s-P2 Baseline (Scratch)"
+  },
+  {
+    "policy": "global_640",
+    "mAP50": 32.34,
+    "mAP75": 19.37,
+    "mAP50_95": 18.9,
+    "r50_lt10": 16.63,
+    "r75_lt10": 2.19,
+    "r50_10_20": 56.14,
+    "eval_sec": 48.9,
+    "model": "FoveaYOLO-P2 (Scratch)"
+  },
+  {
+    "policy": "fovea_self_k2_480",
+    "mAP50": 38.52,
+    "mAP75": 22.27,
+    "mAP50_95": 22.17,
+    "r50_lt10": 31.06,
+    "r75_lt10": 5.08,
+    "r50_10_20": 66.77,
+    "eval_sec": 92.8,
+    "model": "FoveaYOLO-P2 (Scratch)"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 39.55,
+    "mAP75": 22.95,
+    "mAP50_95": 22.82,
+    "r50_lt10": 34.61,
+    "r75_lt10": 6.21,
+    "r50_10_20": 69.67,
+    "eval_sec": 87.4,
+    "model": "FoveaYOLO-P2 (Scratch)"
+  },
+  {
+    "policy": "sahi_2x2_640",
+    "mAP50": 40.98,
+    "mAP75": 24.25,
+    "mAP50_95": 23.82,
+    "r50_lt10": 36.12,
+    "r75_lt10": 6.02,
+    "r50_10_20": 70.98,
+    "eval_sec": 106.9,
+    "model": "FoveaYOLO-P2 (Scratch)"
+  },
+  {
+    "policy": "dense_1280",
+    "mAP50": 40.33,
+    "mAP75": 24.15,
+    "mAP50_95": 23.66,
+    "r50_lt10": 39.23,
+    "r75_lt10": 7.18,
+    "r50_10_20": 72.71,
+    "eval_sec": 65.1,
+    "model": "FoveaYOLO-P2 (Scratch)"
+  },
+  {
+    "policy": "global_640",
+    "mAP50": 32.88,
+    "mAP75": 19.46,
+    "mAP50_95": 19.07,
+    "r50_lt10": 18.14,
+    "r75_lt10": 2.02,
+    "r50_10_20": 56.69,
+    "eval_sec": 55.1,
+    "model": "YOLO11s-P2 Baseline (COCO)"
+  },
+  {
+    "policy": "dense_1280",
+    "mAP50": 38.63,
+    "mAP75": 22.13,
+    "mAP50_95": 22.11,
+    "r50_lt10": 38.39,
+    "r75_lt10": 6.4,
+    "r50_10_20": 70.41,
+    "eval_sec": 65.5,
+    "model": "YOLO11s-P2 Baseline (COCO)"
+  },
+  {
+    "policy": "global_640",
+    "mAP50": 34.22,
+    "mAP75": 20.37,
+    "mAP50_95": 19.82,
+    "r50_lt10": 18.56,
+    "r75_lt10": 2.08,
+    "r50_10_20": 56.82,
+    "eval_sec": 56.5,
+    "model": "FoveaYOLO-YOLO11s-P2 (COCO)"
+  },
+  {
+    "policy": "fovea_self_k2_480",
+    "mAP50": 40.41,
+    "mAP75": 23.33,
+    "mAP50_95": 23.15,
+    "r50_lt10": 30.69,
+    "r75_lt10": 4.23,
+    "r50_10_20": 67.74,
+    "eval_sec": 101.2,
+    "model": "FoveaYOLO-YOLO11s-P2 (COCO)"
+  },
+  {
+    "policy": "fovea_self_k2_640",
+    "mAP50": 41.91,
+    "mAP75": 24.26,
+    "mAP50_95": 24.0,
+    "r50_lt10": 33.98,
+    "r75_lt10": 5.05,
+    "r50_10_20": 70.26,
+    "eval_sec": 103.8,
+    "model": "FoveaYOLO-YOLO11s-P2 (COCO)"
+  },
+  {
+    "policy": "sahi_2x2_640",
+    "mAP50": 42.98,
+    "mAP75": 25.25,
+    "mAP50_95": 24.89,
+    "r50_lt10": 35.84,
+    "r75_lt10": 5.12,
+    "r50_10_20": 71.72,
+    "eval_sec": 118.7,
+    "model": "FoveaYOLO-YOLO11s-P2 (COCO)"
+  },
+  {
+    "policy": "dense_1280",
+    "mAP50": 42.24,
+    "mAP75": 25.01,
+    "mAP50_95": 24.61,
+    "r50_lt10": 38.3,
+    "r75_lt10": 6.15,
+    "r50_10_20": 73.13,
+    "eval_sec": 64.6,
+    "model": "FoveaYOLO-YOLO11s-P2 (COCO)"
+  }
+]

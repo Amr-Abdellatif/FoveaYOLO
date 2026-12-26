@@ -166,9 +166,9 @@ def make_fig2_p2_illusion_and_tide():
         "YOLOv8s-P2 @ 640 (300ep)",
         "Drone-YOLO (s) @ 640",
         "YOLOv8s-P2 @ 1280 (100ep)",
-        "FoveaYOLO-P3 k2 (NO P2!)",
-        "FoveaYOLO-P2 dense_1280",
-        "FoveaYOLO-P2 k2_640",
+        "FoveaYOLO-P3 (K=2, P2-free)",
+        "FoveaYOLO-P2 (Single-pass 1280)",
+        "FoveaYOLO-P2 (K=2, 640)",
     ]
     vals = [35.03, 38.85, 40.70, 44.01, 44.30, 42.73, 48.92, 50.72, 51.01]
     colors = ["#94A3B8", "#94A3B8", C_SLATE, C_SLATE, C_AMBER, "#64748B", C_TEAL, C_BLUE, C_NAVY]
@@ -276,9 +276,9 @@ def make_fig3_dfl_and_recall():
         "YOLOv8s\n@640",
         "YOLOv8s-P2\n@640 (Stock)",
         "YOLOv8s-P2\n@1280",
-        "Fovea-P3\nk2 (NO P2)",
-        "Fovea-P2\ndense_1280",
-        "Fovea-P2\nk2_640",
+        "Fovea-P3\n(K=2, P2-free)",
+        "Fovea-P2\n(1-pass 1280)",
+        "Fovea-P2\n(K=2, 640)",
     ]
     r_lt10 = [13.41, 35.59, 59.70, 49.90, 61.19, 63.88]
     r_10_20 = [41.54, 61.53, 75.52, 71.27, 78.94, 77.77]
@@ -301,7 +301,7 @@ def make_fig3_dfl_and_recall():
     ax2.set_ylabel("Recall@50 (%) on VisDrone2019-DET Val")
     ax2.set_title("(b) Tiny-Object Recall Surge (YOLOv8s, 100-Eq Epochs)")
     ax2.legend(loc="upper left", frameon=True, framealpha=0.95)
-    ax2.annotate("+28.29 pp <10px\nvs. Stock P2@640!", xy=(5 - w / 2, 67.2), xytext=(3.15, 86.5),
+    ax2.annotate("+28.29 pp (<10 px)\nvs. Stock P2@640", xy=(5 - w / 2, 67.2), xytext=(3.15, 86.5),
                  arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.2),
                  fontsize=7.8, fontweight="bold", color=C_RED,
                  bbox=dict(boxstyle="round,pad=0.22", fc="#FEF2F2", ec="#FECACA"))
@@ -322,25 +322,25 @@ def make_fig4_hardware_pareto():
     p2_cpu_ms = [106.75, 186.03, 232.04, 328.42]
     p2_map50 = [34.15, 40.82, 42.14, 43.86]
 
-    ax1.plot(p3_cpu_ms, p3_map50, "o-", color=C_TEAL, lw=2.2, ms=7, label="FoveaYOLO-P3 (3.0M, NO P2!)", zorder=4)
+    ax1.plot(p3_cpu_ms, p3_map50, "o-", color=C_TEAL, lw=2.2, ms=7, label="FoveaYOLO-P3 (3.0M, P2-free)", zorder=4)
     ax1.plot(p2_cpu_ms, p2_map50, "s-", color=C_NAVY, lw=2.2, ms=7, label="FoveaYOLO-P2 (2.9M, Ours)", zorder=4)
 
     # Dominated reference points (100-eq ep 3-seed means)
-    ax1.scatter([106.75], [33.64], marker="D", s=65, color=C_SLATE, zorder=5, label="Stock P2 @ global_640 (33.64%)")
-    ax1.scatter([258.13, 485.75], [41.35, 43.04], marker="^", s=78, color=C_AMBER, zorder=5, label="FoveaYOLO @ dense_1280 (P3 / P2)")
+    ax1.scatter([106.75], [33.64], marker="D", s=65, color=C_SLATE, zorder=5, label="Stock P2 @ Single-pass 640 (33.64%)")
+    ax1.scatter([258.13, 485.75], [41.35, 43.04], marker="^", s=78, color=C_AMBER, zorder=5, label="FoveaYOLO @ Single-pass 1280 (P3 / P2)")
     ax1.scatter([296.40, 572.54], [41.23, 43.63], marker="X", s=82, color=C_RED, zorder=5, label="FoveaYOLO @ SAHI 2x2 (P3 / P2)")
 
-    # Crisp non-overlapping point annotations
-    ax1.annotate("P3 k1_512\n(113 ms, 37.30%)\n+3.66 vs P2@640!", xy=(113.30, 37.30), xytext=(14, 35.6),
+    # Crisp non-overlapping point annotations (dry, objective)
+    ax1.annotate("P3 (K=1, 512)\n113 ms, 37.30%\n(+3.66 vs. P2@640)", xy=(113.30, 37.30), xytext=(14, 35.6),
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.1), fontsize=7.2, fontweight="bold", color=C_TEAL)
     ax1.annotate("Stock P2@640\n(107 ms, 33.64%)", xy=(106.75, 33.64), xytext=(158, 31.6),
                  arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=1.0), fontsize=7.3, color="#334155")
-    ax1.annotate("P3 k2_640 (NO P2!)\n(176 ms, 41.79%)\n2.76x faster than P2@1280!",
+    ax1.annotate("P3 (K=2, 640, P2-free)\n176 ms, 41.79%\n2.76x faster vs. P2@1280",
                  xy=(176.16, 41.79), xytext=(18, 43.4),
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.2), fontsize=7.4, fontweight="bold", color=C_TEAL,
                  bbox=dict(boxstyle="round,pad=0.22", fc="#F0FDFA", ec=C_TEAL, lw=0.8))
-    ax1.annotate("P2 k2_640\n(328 ms, 43.86%)\n1.48x faster than P2@1280\n1.74x faster than SAHI!",
-                 xy=(328.42, 43.86), xytext=(318, 45.25),
+    ax1.annotate("P2 (K=2, 640)\n328 ms, 43.86%\n1.48x vs. P2@1280\n1.74x vs. SAHI",
+                 xy=(328.42, 43.86), xytext=(322, 45.25),
                  arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.2), fontsize=7.3, fontweight="bold", color=C_NAVY,
                  bbox=dict(boxstyle="round,pad=0.22", fc="#EFF6FF", ec=C_NAVY, lw=0.8))
     ax1.annotate("P2@1280\n(486 ms)", xy=(485.75, 43.04), xytext=(412, 39.2),
@@ -350,9 +350,9 @@ def make_fig4_hardware_pareto():
 
     ax1.set_xlim(10, 615)
     ax1.set_ylim(29.0, 48.0)
-    ax1.set_xlabel("Measured 4-Thread ONNX Runtime Edge CPU Latency (ms / image)")
+    ax1.set_xlabel("Measured 4-Thread x86 CPU Latency (ONNX Runtime, ms / image)")
     ax1.set_ylabel("VisDrone2019-DET Val 3-Seed mAP50 (%)")
-    ax1.set_title("(a) Edge CPU Pareto Frontier (YOLOv8n Nano, 100-Eq, 3-Seed)")
+    ax1.set_title("(a) 4-Thread x86 CPU Proxy Pareto (YOLOv8n Nano, 100-Eq, 3-Seed)")
     ax1.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=7.2)
 
     # Panel (b): Full-Scale Small (YOLOv8s, 100-eq ep) REAL 4-Thread ONNX CPU Pareto Frontier!
@@ -362,25 +362,25 @@ def make_fig4_hardware_pareto():
     sp2_cpu_ms = [214.31, 396.37, 497.54, 687.51]
     sp2_map50 = [41.59, 48.15, 49.61, 51.01]
 
-    ax2.plot(sp3_cpu_ms, sp3_map50, "o-", color=C_TEAL, lw=2.2, ms=7, label="FoveaYOLO-P3 (11.1M, NO P2!)", zorder=4)
+    ax2.plot(sp3_cpu_ms, sp3_map50, "o-", color=C_TEAL, lw=2.2, ms=7, label="FoveaYOLO-P3 (11.1M, P2-free)", zorder=4)
     ax2.plot(sp2_cpu_ms, sp2_map50, "s-", color=C_NAVY, lw=2.2, ms=7, label="FoveaYOLO-P2 (10.6M, Ours)", zorder=5)
 
     # Reference baselines on the exact same 4-thread ONNX CPU axis
-    ax2.scatter([214.31], [40.70], marker="D", s=65, color=C_SLATE, zorder=5, label="Stock P2 @ global_640 (40.70%)")
+    ax2.scatter([214.31], [40.70], marker="D", s=65, color=C_SLATE, zorder=5, label="Stock P2 @ Single-pass 640 (40.70%)")
     ax2.scatter([1026.97], [42.62], marker="v", s=82, color="#7C3AED", zorder=5, label="Equal-Hr Native-1280 C1 (42.62%)")
-    ax2.scatter([621.70, 1026.97], [48.98, 50.72], marker="^", s=78, color=C_AMBER, zorder=5, label="FoveaYOLO @ dense_1280 (P3 / P2)")
+    ax2.scatter([621.70, 1026.97], [48.98, 50.72], marker="^", s=78, color=C_AMBER, zorder=5, label="FoveaYOLO @ Single-pass 1280 (P3 / P2)")
     ax2.scatter([797.88, 1166.43], [48.93, 51.30], marker="X", s=82, color=C_RED, zorder=5, label="FoveaYOLO @ SAHI 2x2 (P3 / P2)")
 
-    ax2.annotate("P3 k1_512\n(247 ms, 44.65%)\n+3.95 vs P2@640!",
+    ax2.annotate("P3 (K=1, 512)\n247 ms, 44.65%\n(+3.95 vs. P2@640)",
                  xy=(246.50, 44.65), xytext=(28, 45.8),
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.1),
                  fontsize=7.3, fontweight="bold", color=C_TEAL)
-    ax2.annotate("P3 k2_640 (NO P2!)\n(453 ms, 48.92%)\n2.26x faster than P2@1280",
+    ax2.annotate("P3 (K=2, 640, P2-free)\n453 ms, 48.92%\n2.26x faster vs. P2@1280",
                  xy=(453.41, 48.92), xytext=(38, 50.8),
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.2),
                  fontsize=7.3, fontweight="bold", color=C_TEAL,
                  bbox=dict(boxstyle="round,pad=0.20", fc="#F0FDFA", ec=C_TEAL, lw=0.8))
-    ax2.annotate("P2 k2_640\n(688 ms, 51.01%)\n1.49x faster than P2@1280\n+8.39 vs Eq-Hr Native-1280!",
+    ax2.annotate("P2 (K=2, 640)\n688 ms, 51.01%\n1.49x vs. P2@1280\n(+8.39 vs. C1 Native-1280)",
                  xy=(687.51, 51.01), xytext=(595, 52.35),
                  arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.2),
                  fontsize=7.3, fontweight="bold", color=C_NAVY,
@@ -396,9 +396,9 @@ def make_fig4_hardware_pareto():
 
     ax2.set_xlim(15, 1245)
     ax2.set_ylim(35.5, 56.2)
-    ax2.set_xlabel("Measured 4-Thread ONNX Runtime Edge CPU Latency (ms / image)")
+    ax2.set_xlabel("Measured 4-Thread x86 CPU Latency (ONNX Runtime, ms / image)")
     ax2.set_ylabel("VisDrone2019-DET Val mAP50 (%)")
-    ax2.set_title("(b) Edge CPU Pareto Frontier (YOLOv8s Small, 100-Eq Epochs)")
+    ax2.set_title("(b) 4-Thread x86 CPU Proxy Pareto (YOLOv8s Small, 100-Eq)")
     ax2.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=7.0)
 
     fig.tight_layout(w_pad=2.0)
@@ -437,13 +437,13 @@ def make_fig5_sota_comparison():
 
     # Ours (FoveaYOLO: Scratch 100-eq epochs + Control C2 YOLO11s-P2 COCO, 0 router params)
     ours_scratch = [
-        ("FoveaYOLO-P3 (v8n, NO P2)\n41.79% (3-seed)", 3.01, 41.79, (-136, -24)),
+        ("FoveaYOLO-P3 (v8n, P2-free)\n41.79% (3-seed)", 3.01, 41.79, (-136, -24)),
         ("FoveaYOLO-P2 (v8n)\n43.86% (3-seed)", 2.93, 43.86, (-116, 14)),
-        ("FoveaYOLO-P3 (v8s, NO P2)\n48.92%", 11.14, 48.92, (-144, -32)),
+        ("FoveaYOLO-P3 (v8s, P2-free)\n48.92%", 11.14, 48.92, (-144, -32)),
         ("FoveaYOLO-P2 (v8s, Scratch)\n51.01%", 10.64, 51.01, (-158, 12)),
     ]
     ours_coco = [
-        ("FoveaYOLO-YOLO11s-P2 (COCO, 9.56M)\n52.69% k2 / 52.80% @1280 (Beats 76M!)", 9.56, 52.69, (18, 10)),
+        ("FoveaYOLO-YOLO11s-P2 (COCO, 9.56M)\n52.69% (K=2) / 52.80% (1-pass 1280)", 9.56, 52.69, (18, 10)),
     ]
 
     ax.scatter([p[1] for p in lit_single], [p[2] for p in lit_single],

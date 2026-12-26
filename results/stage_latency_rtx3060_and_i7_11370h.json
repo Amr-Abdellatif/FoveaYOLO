@@ -1,0 +1,29 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "cpu_name": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+  "cpu_threads": 4,
+  "rtx3060_fp16_p2_k2_640_ms": {
+    "pass1_ms": 16.46,
+    "router_and_crop_ms": 1.79,
+    "pass2_ms": 19.17,
+    "fusion_nms_ms": 3.07,
+    "total_ms": 40.49
+  },
+  "i7_11370h_4t_p2_k2_640_ms": {
+    "pass1_ms": 222.3,
+    "router_and_crop_ms": 19.38,
+    "pass2_ms": 420.49,
+    "fusion_nms_ms": 0.25,
+    "total_ms": 662.41
+  },
+  "i7_11370h_4t_p3_k2_640_ms": {
+    "pass1_ms": 164.04,
+    "router_and_crop_ms": 26.23,
+    "pass2_ms": 283.95,
+    "fusion_nms_ms": 0.3,
+    "total_ms": 474.53
+  },
+  "i7_11370h_4t_p2_dense1280_ms": 941.68,
+  "i7_11370h_speedup_p2_vs_1280": 1.42,
+  "i7_11370h_speedup_p3_vs_1280": 1.98
+}

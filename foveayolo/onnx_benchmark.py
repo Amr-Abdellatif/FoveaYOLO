@@ -282,15 +282,16 @@ def export_static_onnx_variants(ckpt: Path, export_dir: Path, shapes: List[Tuple
         onnx_path = export_dir / f"{ckpt.parent.parent.name}_b{batch}_s{imgsz}.onnx"
         if not onnx_path.exists():
             dummy = torch.zeros(batch, 3, imgsz, imgsz, dtype=torch.float32)
-            torch.onnx.export(
-                model,
-                dummy,
-                str(onnx_path),
+            export_kwargs = dict(
                 opset_version=12,
                 input_names=["images"],
                 output_names=["output0"],
                 do_constant_folding=True,
             )
+            try:
+                torch.onnx.export(model, dummy, str(onnx_path), dynamo=False, **export_kwargs)
+            except TypeError:
+                torch.onnx.export(model, dummy, str(onnx_path), **export_kwargs)
         exported[(batch, imgsz)] = onnx_path
     return exported
 

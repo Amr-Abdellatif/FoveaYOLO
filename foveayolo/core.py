@@ -19,7 +19,11 @@ import numpy as np
 import torch
 import torchvision
 from ultralytics.data.augment import LetterBox
-from ultralytics.utils.ops import non_max_suppression, scale_boxes
+from ultralytics.utils.ops import scale_boxes
+try:
+    from ultralytics.utils.ops import non_max_suppression
+except ImportError:
+    from ultralytics.utils.nms import non_max_suppression
 
 
 @dataclass(frozen=True)
